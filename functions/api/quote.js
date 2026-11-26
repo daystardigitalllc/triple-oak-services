@@ -10,6 +10,8 @@
 // sender, which works without verifying a sending domain) and
 // RESEND_TO_EMAIL (defaults to the business email in business.json).
 
+import { reportLead, pageOf } from '../_shared/dslead.js';
+
 const BUSINESS_NAME = 'Triple Oak Services';
 const BUSINESS_EMAIL = 'info@tripleoakservices.com';
 
@@ -17,7 +19,7 @@ function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) {
     return Response.json({ success: false, message: 'Email service is not configured yet.' }, { status: 500 });
@@ -80,6 +82,8 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ success: false, message: errorBody?.message || 'Failed to send.' }, { status: 500 });
     }
 
+    // DayStar dashboard: confirm the lead was received (no-op until DS_LEAD_SECRET is set; never affects the visitor).
+    if (waitUntil) waitUntil(reportLead(env, 4714, 'Quote form', pageOf(request), { name, phone, email }));
     return Response.json({ success: true });
   } catch {
     return Response.json({ success: false, message: 'Failed to send.' }, { status: 500 });
