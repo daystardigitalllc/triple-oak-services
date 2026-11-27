@@ -39,11 +39,11 @@ const orderedServices = [
                 loop
                 muted
                 playsinline
-                preload="metadata"
+                preload="none"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             ) : (
-              <img src={service.image || `/service-${index + 1}.jpg`} alt={service.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img loading="lazy" decoding="async" src={service.image || `/service-${index + 1}.jpg`} alt={service.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             )}
             <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/20 to-transparent z-10"></div>
             {service.slug === featuredSlug && (

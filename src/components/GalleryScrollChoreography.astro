@@ -90,23 +90,23 @@ const uid = `choreo-${Math.random().toString(36).slice(2, 9)}`;
     {/* Quadrant grid */}
     <div data-choreo-grid class="absolute inset-0 z-20 pointer-events-none">
       <div data-choreo-quad="tl" class="absolute top-0 left-0 w-1/2 h-1/2 p-1.5 sm:p-3">
-        <img src={images.topLeft.src} alt={images.topLeft.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
+        <img loading="lazy" decoding="async" src={images.topLeft.src} alt={images.topLeft.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
       </div>
       <div data-choreo-quad="tr" class="absolute top-0 right-0 w-1/2 h-1/2 p-1.5 sm:p-3">
-        <img src={images.topRight.src} alt={images.topRight.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
+        <img loading="lazy" decoding="async" src={images.topRight.src} alt={images.topRight.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
       </div>
       <div data-choreo-quad="bl" class="absolute bottom-0 left-0 w-1/2 h-1/2 p-1.5 sm:p-3">
-        <img src={images.bottomLeft.src} alt={images.bottomLeft.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
+        <img loading="lazy" decoding="async" src={images.bottomLeft.src} alt={images.bottomLeft.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
       </div>
       <div data-choreo-quad="br" class="absolute bottom-0 right-0 w-1/2 h-1/2 p-1.5 sm:p-3">
-        <img src={images.bottomRight.src} alt={images.bottomRight.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
+        <img loading="lazy" decoding="async" src={images.bottomRight.src} alt={images.bottomRight.alt} class="w-full h-full object-cover rounded-custom shadow-2xl" />
       </div>
     </div>
 
     {/* Hero image — scales up to fill the screen at the end of the scroll */}
     <div data-choreo-hero class="absolute inset-0 z-10 flex items-center justify-center opacity-0">
       <div data-choreo-hero-inner class="relative w-full h-full overflow-hidden rounded-custom">
-        <img src={images.hero.src} alt={images.hero.alt} class="w-full h-full object-cover object-center md:object-[50%_25%]" />
+        <img loading="lazy" decoding="async" src={images.hero.src} alt={images.hero.alt} class="w-full h-full object-cover object-center md:object-[50%_25%]" />
         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent"></div>
         <div data-choreo-hero-caption class="absolute bottom-10 left-0 right-0 flex flex-col items-center text-center px-6 opacity-0">
           <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/80 mb-3">

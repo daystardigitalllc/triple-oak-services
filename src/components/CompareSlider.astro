@@ -92,6 +92,8 @@ const uid = `compare-${Math.random().toString(36).slice(2, 9)}`;
           >
             {/* After image (full, underneath) */}
             <img
+              loading="lazy"
+              decoding="async"
               src={item.after.src}
               alt={item.after.alt || `${item.label || 'Project'} after`}
               class="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -101,6 +103,8 @@ const uid = `compare-${Math.random().toString(36).slice(2, 9)}`;
             {/* Before image (clipped to reveal on top) */}
             <div data-compare-before-wrap class="absolute inset-0 overflow-hidden pointer-events-none">
               <img
+                loading="lazy"
+                decoding="async"
                 src={item.before.src}
                 alt={item.before.alt || `${item.label || 'Project'} before`}
                 class="absolute inset-0 w-full h-full object-cover"

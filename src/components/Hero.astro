@@ -34,7 +34,7 @@ const bgImage = contentData.home.hero.bgImage || '/hero-bg.jpg';
 >
   {/* Conditionally render video background for Oak City theme */}
   {layout === 'oak-city' && themeConfig.heroVideo && (
-    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+    <video autoplay loop muted playsinline poster="/images/hero-poster.jpg" class="absolute inset-0 w-full h-full object-cover z-0">
       <source src={themeConfig.heroVideo} type="video/mp4" />
     </video>
   )}
