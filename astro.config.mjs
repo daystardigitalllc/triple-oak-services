@@ -11,6 +11,7 @@ import path from 'path';
 // adapter or output-mode change needed here.
 export default defineConfig({
   site: 'https://tripleoakservices.com',
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwind()],
