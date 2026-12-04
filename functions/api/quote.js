@@ -11,6 +11,7 @@
 // RESEND_TO_EMAIL (defaults to the business email in business.json).
 
 import { reportLead, pageOf } from '../_shared/dslead.js';
+import { sendForm } from '../_shared/dsform.js';
 
 const BUSINESS_NAME = 'Triple Oak Services';
 const BUSINESS_EMAIL = 'info@tripleoakservices.com';
@@ -18,6 +19,9 @@ const BUSINESS_EMAIL = 'info@tripleoakservices.com';
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+// Lets a deploy be confirmed without sending anything.
+export const onRequestGet = () => Response.json({ sender: "daystar" });
 
 export async function onRequestPost({ request, env, waitUntil }) {
   const apiKey = env.RESEND_API_KEY;
@@ -40,6 +44,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!name || !phone || !email) {
     return Response.json({ success: false, message: 'Missing required fields.' }, { status: 400 });
   }
+
+  // DayStar form handler first (saved, then sent with Amazon SES, and counted as a lead there). Resend below is the backup if it cannot take it.
+  const text = (k) => formData.get(k)?.toString() || '';
+  const ds = await sendForm(env, request, 'triple-oak', 'Quote form', { name, phone, email, service: text('service_requested'), street: text('street'), city: text('city'), details: text('details') });
+  if (ds.delivered) return Response.json({ success: true, via: 'daystar' });
 
   const fields = [
     ['Name', name],
