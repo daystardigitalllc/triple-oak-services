@@ -4,8 +4,8 @@
 // picks up any file under functions/ automatically on the existing
 // git-push-to-deploy pipeline.
 //
-// Requires a RESEND_API_KEY environment variable set in the Cloudflare
-// Pages project (Settings -> Environment variables). Optional:
+// Sends through the DayStar form handler first. RESEND_API_KEY (Cloudflare
+// Pages project, Settings -> Environment variables) powers the backup. Optional:
 // RESEND_FROM_EMAIL (defaults to Resend's shared onboarding@resend.dev
 // sender, which works without verifying a sending domain) and
 // RESEND_TO_EMAIL (defaults to the business email in business.json).
@@ -21,14 +21,9 @@ function escapeHtml(value) {
 }
 
 // Lets a deploy be confirmed without sending anything.
-export const onRequestGet = () => Response.json({ sender: "daystar" });
+export const onRequestGet = () => Response.json({ sender: "daystar", v: 2 });
 
 export async function onRequestPost({ request, env, waitUntil }) {
-  const apiKey = env.RESEND_API_KEY;
-  if (!apiKey) {
-    return Response.json({ success: false, message: 'Email service is not configured yet.' }, { status: 500 });
-  }
-
   const formData = await request.formData();
 
   // Honeypot: if the hidden field got filled, it's a bot - report success
@@ -63,6 +58,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const htmlRows = fields
     .map(([label, value]) => `<tr><td style="padding:4px 12px 4px 0;font-weight:bold;vertical-align:top;">${label}</td><td style="padding:4px 0;">${escapeHtml(value)}</td></tr>`)
     .join('');
+
+  // The Resend key is only needed for the backup, so it is checked here and never blocks the DayStar send above.
+  const apiKey = env.RESEND_API_KEY;
+  if (!apiKey) {
+    return Response.json({ success: false, message: 'Failed to send. Please call or text us instead.' }, { status: 500 });
+  }
 
   const subject = formData.get('subject')?.toString() || `New Lead from ${BUSINESS_NAME}`;
 
