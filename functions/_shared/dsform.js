@@ -1,9 +1,9 @@
-// DayStar Digital: send a website form through the DayStar form handler (saved first, then mailed with Amazon SES).
+// DayStar Digital: send a website form through the DayStar mail service (saved first, then mailed with Amazon SES).
 // Copy to functions/_shared/dsform.js on a Cloudflare Pages site. Needs only the DS_LEAD_SECRET variable (the same one the lead counter uses);
 // the site's short name (set on the dashboard's Forms page) is passed in by the caller.
 // Returns { delivered: true } when DayStar has the message safely. When it returns { delivered: false } the caller must use its
 // backup sender or tell the visitor to call: never report success for a message nobody holds.
-const ENDPOINT = "https://daystardigital.co/wp-json/dsat/v1/form";
+const ENDPOINT = "https://api-mail.daystardigital.co/v1/form";
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 const enc = (s) => new TextEncoder().encode(s);
 

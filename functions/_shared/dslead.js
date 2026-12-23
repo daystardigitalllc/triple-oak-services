@@ -2,7 +2,7 @@
 // Best effort: it never blocks, delays or changes what the visitor sees, and every error is swallowed.
 // It does nothing until the DS_LEAD_SECRET variable is set on the Cloudflare Pages project.
 // It sends no name, phone number or email: only the form name, the page, the time, a label such as "J. ***0123", and a one-way hash used to spot repeats.
-const ENDPOINT = "https://daystardigital.co/wp-json/dsat/v1/lead";
+const ENDPOINT = "https://crm.daystardigital.co/api/v1/site-leads";
 
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 const enc = (s) => new TextEncoder().encode(s);
