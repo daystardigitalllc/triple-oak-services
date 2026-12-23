@@ -26,6 +26,7 @@ const labelClass = compact
 const fieldClass = compact
   ? 'bg-neutral-50 border-neutral-200 text-neutral-900 placeholder-neutral-400'
   : 'bg-neutral-900 border-neutral-800 text-white placeholder-neutral-500';
+import TurnstileField from './TurnstileField.astro';
 ---
 
 <div id={id('root')} class:list={['w-full', compact ? '' : 'bg-neutral-950 border-y border-neutral-800 shadow-xl']}>
@@ -66,6 +67,7 @@ const fieldClass = compact
       </select>
     </div>
 
+    <TurnstileField />
     <button type="submit" id={id('submit')} class="shrink-0 px-7 py-2.5 font-bold text-white bg-primary hover:bg-primary-hover rounded-lg shadow-md shadow-primary/25 transition-all disabled:opacity-60 disabled:pointer-events-none">
       <span data-submit-label>Get My Free Quote</span>
     </button>
@@ -117,6 +119,7 @@ const fieldClass = compact
       } catch {
         setFeedback('Something went wrong. Please call us directly instead.', true);
       } finally {
+        if (window.turnstile) window.turnstile.reset();
         if (submitBtn) submitBtn.disabled = false;
         if (submitLabel) submitLabel.textContent = 'Get My Free Quote';
       }

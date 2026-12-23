@@ -6,6 +6,7 @@ import themeConfig from '../data/theme.config.json';
 const isFlatPanel = themeConfig.style === 'sharp-contractor' || themeConfig.style === 'oak-city';
 const cardClass = isFlatPanel ? 'contractor-panel' : 'glass-panel';
 const bgClass = isFlatPanel ? 'bg-white dark:bg-neutral-900' : 'bg-white/95 dark:bg-neutral-950/95';
+import TurnstileField from './TurnstileField.astro';
 ---
 
 <section id="quote-funnel" class="py-24 bg-neutral-950 relative">
@@ -146,6 +147,7 @@ const bgClass = isFlatPanel ? 'bg-white dark:bg-neutral-900' : 'bg-white/95 dark
             <button type="button" id="prev-btn-3" class="px-6 py-3 text-sm font-semibold text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-white transition-colors">
               &larr; Back
             </button>
+            <TurnstileField />
             <button type="submit" id="funnel-submit-btn" class="px-8 py-4 font-bold text-white bg-accent hover:brightness-90 rounded-custom shadow-lg shadow-accent/25 transition-all hover:scale-102 flex items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">
               <span data-submit-label>Submit Request</span>
               <span aria-hidden="true">&check;</span>

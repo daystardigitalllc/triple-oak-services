@@ -1,0 +1,6 @@
+---
+// Cloudflare Turnstile bot check. Shows nothing until a site key is set in src/data/turnstile.json.
+// The matching secret (TURNSTILE_SECRET) lives on the Cloudflare Pages project; functions/api/quote.js checks the answer.
+import turnstile from '../data/turnstile.json';
+---
+{turnstile.siteKey && <div class="cf-turnstile mt-4" data-sitekey={turnstile.siteKey} data-theme="auto"></div>}

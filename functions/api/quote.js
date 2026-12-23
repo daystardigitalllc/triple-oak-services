@@ -32,6 +32,26 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return Response.json({ success: true });
   }
 
+  // Cloudflare Turnstile: checked only once TURNSTILE_SECRET is set on the Pages project.
+  if (env.TURNSTILE_SECRET) {
+    const token = formData.get('cf-turnstile-response')?.toString() || '';
+    let human = false;
+    if (token) {
+      try {
+        const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+          method: 'POST',
+          body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get('CF-Connecting-IP') || '' }),
+        });
+        human = (await verify.json()).success === true;
+      } catch {
+        human = false;
+      }
+    }
+    if (!human) {
+      return Response.json({ success: false, message: 'Please complete the security check and try again.' }, { status: 400 });
+    }
+  }
+
   const name = formData.get('name')?.toString().trim();
   const phone = formData.get('phone')?.toString().trim();
   const email = formData.get('email')?.toString().trim();
