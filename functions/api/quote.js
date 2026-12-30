@@ -14,7 +14,7 @@ import { reportLead, pageOf } from '../_shared/dslead.js';
 import { sendForm } from '../_shared/dsform.js';
 
 const BUSINESS_NAME = 'Triple Oak Services';
-const BUSINESS_EMAIL = 'info@tripleoakservices.com';
+const BUSINESS_EMAIL = 'louissummer74@yahoo.com';
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
